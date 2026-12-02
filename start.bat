@@ -4,7 +4,7 @@ title MedQueue
 
 if not exist "venv\Scripts\python.exe" (
     echo Creating virtual environment...
-    python -m venv venv
+    py -3.12 -m venv venv
     if errorlevel 1 goto error
 )
 
