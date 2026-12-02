@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дәрігер кабинеті | MedQueue</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eff5f9;
+            color: #12334a;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            background: white;
+            padding: 25px;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 900;
+            color: #0891b2;
+            margin-bottom: 40px;
+        }
+
+        .menu a {
+            display: block;
+            padding: 15px;
+            margin-bottom: 8px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #64748b;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #dff5f8;
+            color: #0891b2;
+        }
+
+        .menu .logout {
+            color: #ef4444;
+        }
+
+        main {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .profile {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 15px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #0891b2, #0d9488);
+            color: white;
+            padding: 30px;
+            border-radius: 24px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            margin-top: 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            background: white;
+            padding: 22px;
+            border-radius: 20px;
+        }
+
+        .stat p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .stat strong {
+            font-size: 32px;
+            color: #0891b2;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 22px;
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+        }
+
+        .patient {
+            background: #f5f9fc;
+            border: 1px solid #dbe8ef;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .ticket {
+            font-size: 32px;
+            font-weight: bold;
+            color: #0891b2;
+            margin-bottom: 12px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .waiting {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .called {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .in_progress {
+            background: #cffafe;
+            color: #0e7490;
+        }
+
+        .completed {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .cancelled {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        button {
+            border: none;
+            border-radius: 10px;
+            padding: 13px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 5px 5px 5px 0;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .primary {
+            background: #0891b2;
+            color: white;
+        }
+
+        .success {
+            background: #16a34a;
+            color: white;
+        }
+
+        .danger {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .empty {
+            text-align: center;
+            color: #94a3b8;
+            padding: 35px;
+        }
+
+        #message {
+            padding: 15px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 14px;
+            padding: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .menu {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .menu a {
+                padding: 10px;
+            }
+
+            main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">✚ MedQueue</div>
+
+        <nav class="menu">
+            <a href="#home" class="active">⌂ Басты бет</a>
+            <a href="#queue">▤ Пациенттер кезегі</a>
+            <a href="#history">◷ Қабылдау тарихы</a>
+            <a href="/display" target="_blank">▣ Электрондық табло</a>
+            <a href="/login" class="logout" id="logout">↪ Шығу</a>
+        </nav>
+
+    </aside>
+
+    <main id="home">
+
+        <div class="header">
+            <h1>Дәрігер кабинеті</h1>
+
+            <div class="profile" id="profile">
+                Дәрігер
+            </div>
+        </div>
+
+        <section class="welcome">
+            <h2 id="greeting">Қош келдіңіз!</h2>
+
+            <p>
+                MedQueue электрондық кезек жүйесі.
+            </p>
+
+            <p>
+                Пациенттер кезегін басқарыңыз және
+                қабылдау жүргізіңіз.
+            </p>
+
+            <p id="today"></p>
+        </section>
+
+        <div class="stats">
+
+            <div class="stat">
+                <p>Күтіп отырғандар</p>
+                <strong id="waitingCount">0</strong>
+            </div>
+
+            <div class="stat">
+                <p>Шақырылғандар</p>
+                <strong id="calledCount">0</strong>
+            </div>
+
+            <div class="stat">
+                <p>Қабылдау үстінде</p>
+                <strong id="progressCount">0</strong>
+            </div>
+
+            <div class="stat">
+                <p>Аяқталған қабылдау</p>
+                <strong id="completedCount">0</strong>
+            </div>
+
+        </div>
+
+        <div id="message" hidden></div>
+
+        <section class="card" id="queue">
+
+            <div class="header">
+                <h2>Пациенттер кезегі</h2>
+
+                <button class="primary" onclick="loadQueue()">
+                    ↻ Жаңарту
+                </button>
+            </div>
+
+            <div id="queueList">
+                <div class="empty">Жүктелуде...</div>
+            </div>
+
+        </section>
+
+        <section class="card" id="history">
+
+            <h2>Қабылдау тарихы</h2>
+
+            <div id="historyList">
+                <div class="empty">
+                    Қабылдау тарихы бос
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 MedQueue — Емхананың электрондық кезек жүйесі
+        </footer>
+
+    </main>
+
+    <script>
+        const storage = localStorage.getItem("token")
+            ? localStorage
+            : sessionStorage;
+
+        const token = storage.getItem("token");
+
+        const statusNames = {
+            waiting: "Күту режимінде",
+            called: "Пациент шақырылды",
+            in_progress: "Қабылдау үстінде",
+            completed: "Қабылдау аяқталды",
+            cancelled: "Бас тартылды"
+        };
+
+        let busy = false;
+
+        function clearSession() {
+            for (const store of [localStorage, sessionStorage]) {
+                store.removeItem("token");
+                store.removeItem("full_name");
+                store.removeItem("role");
+            }
+        }
+
+        async function api(url, method = "GET", data = null) {
+
+            const options = {
+                method: method,
+                headers: {
+                    "Authorization": "Bearer " + token,
+                    "Content-Type": "application/json"
+                }
+            };
+
+            if (data !== null) {
+                options.body = JSON.stringify(data);
+            }
+
+            const response = await fetch(url, options);
+
+            if (response.status === 401) {
+                clearSession();
+                window.location.replace("/login");
+                throw new Error("Қайта кіріңіз");
+            }
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    typeof result.detail === "string"
+                        ? result.detail
+                        : "Сервер қатесі"
+                );
+            }
+
+            return result;
+        }
+
+        function showMessage(text, error = false) {
+
+            const message = document.getElementById("message");
+
+            message.hidden = false;
+            message.textContent = text;
+
+            message.style.background = error
+                ? "#fee2e2"
+                : "#dcfce7";
+
+            message.style.color = error
+                ? "#dc2626"
+                : "#166534";
+        }
+
+        function escapeHtml(value) {
+
+            const element = document.createElement("div");
+
+            element.textContent = String(value ?? "");
+
+            return element.innerHTML;
+        }
+
+        function patientCard(item) {
+
+            const id = Number(item.id);
+
+            let buttons = "";
+
+            if (item.status === "waiting") {
+
+                buttons = `
+                    <button class="primary"
+                        onclick="updateStatus(${id}, 'called')">
+                        Пациентті шақыру
+                    </button>
+
+                    <button class="danger"
+                        onclick="updateStatus(${id}, 'cancelled')">
+                        Бас тарту
+                    </button>
+                `;
+            }
+
+            if (item.status === "called") {
+
+                buttons = `
+                    <button class="primary"
+                        onclick="updateStatus(${id}, 'in_progress')">
+                        Қабылдауды бастау
+                    </button>
+
+                    <button class="danger"
+                        onclick="updateStatus(${id}, 'cancelled')">
+                        Бас тарту
+                    </button>
+                `;
+            }
+
+            if (item.status === "in_progress") {
+
+                buttons = `
+                    <button class="success"
+                        onclick="updateStatus(${id}, 'completed')">
+                        Қабылдауды аяқтау
+                    </button>
+                `;
+            }
+
+            const status = statusNames[item.status]
+                ? item.status
+                : "";
+
+            return `
+                <div class="patient">
+
+                    <div class="ticket">
+                        ${escapeHtml(item.ticket)}
+                    </div>
+
+                    <span class="status ${status}">
+                        ${escapeHtml(statusNames[item.status] || item.status)}
+                    </span>
+
+                    <h3>
+                        ${escapeHtml(item.patient_name)}
+                    </h3>
+
+                    <p>
+                        Мамандық: ${escapeHtml(item.specialty)}
+                    </p>
+
+                    <p>
+                        Кабинет: ${escapeHtml(item.room_number)}
+                    </p>
+
+                    ${buttons}
+
+                </div>
+            `;
+        }
+
+        async function loadQueue() {
+
+            if (!token || busy) return;
+
+            busy = true;
+
+            try {
+
+                const items = await api("/api/doctor/queue");
+
+                const waiting = items.filter(
+                    item => item.status === "waiting"
+                );
+
+                const called = items.filter(
+                    item => item.status === "called"
+                );
+
+                const progress = items.filter(
+                    item => item.status === "in_progress"
+                );
+
+                const completed = items.filter(
+                    item => item.status === "completed"
+                );
+
+                document.getElementById("waitingCount")
+                    .textContent = waiting.length;
+
+                document.getElementById("calledCount")
+                    .textContent = called.length;
+
+                document.getElementById("progressCount")
+                    .textContent = progress.length;
+
+                document.getElementById("completedCount")
+                    .textContent = completed.length;
+
+                const active = [
+                    ...progress,
+                    ...called,
+                    ...waiting
+                ];
+
+                const history = items.filter(
+                    item => item.status === "completed" ||
+                            item.status === "cancelled"
+                );
+
+                document.getElementById("queueList").innerHTML =
+                    active.length
+                        ? active.map(patientCard).join("")
+                        : '<div class="empty">Кезекте пациенттер жоқ</div>';
+
+                document.getElementById("historyList").innerHTML =
+                    history.length
+                        ? history.reverse().map(patientCard).join("")
+                        : '<div class="empty">Қабылдау тарихы бос</div>';
+
+            } catch (error) {
+
+                showMessage(error.message, true);
+
+            } finally {
+
+                busy = false;
+            }
+        }
+
+        async function updateStatus(id, status) {
+
+            if (busy) return;
+
+            if (status === "cancelled") {
+
+                if (!confirm("Кезектен бас тартасыз ба?")) {
+                    return;
+                }
+            }
+
+            busy = true;
+
+            try {
+
+                await api(
+                    "/api/queue/" + id + "/status",
+                    "PATCH",
+                    { status: status }
+                );
+
+                showMessage(statusNames[status]);
+
+            } catch (error) {
+
+                showMessage(error.message, true);
+
+            } finally {
+
+                busy = false;
+
+                await loadQueue();
+            }
+        }
+
+        document.getElementById("logout")
+            .addEventListener("click", async function(event) {
+
+                event.preventDefault();
+
+                try {
+                    await api("/api/logout", "POST");
+                } catch (error) {
+                    console.error(error);
+                }
+
+                clearSession();
+
+                window.location.replace("/login");
+            });
+
+        document.querySelectorAll(".menu a")
+            .forEach(link => {
+
+                link.addEventListener("click", function() {
+
+                    document.querySelectorAll(".menu a")
+                        .forEach(item => {
+                            item.classList.remove("active");
+                        });
+
+                    this.classList.add("active");
+                });
+            });
+
+        async function init() {
+
+            if (!token) {
+                window.location.replace("/login");
+                return;
+            }
+
+            try {
+
+                const user = await api("/api/me");
+
+                if (user.role !== "doctor") {
+
+                    window.location.replace(
+                        user.role === "admin"
+                            ? "/admin"
+                            : "/patient"
+                    );
+
+                    return;
+                }
+
+                document.getElementById("profile")
+                    .textContent = "✚ " + user.full_name;
+
+                document.getElementById("greeting")
+                    .textContent = "Қош келдіңіз, " +
+                        user.full_name + "!";
+
+                document.getElementById("today")
+                    .textContent = new Date().toLocaleDateString(
+                        "kk-KZ",
+                        {
+                            weekday: "long",
+                            day: "numeric",
+                            month: "long",
+                            year: "numeric"
+                        }
+                    );
+
+                await loadQueue();
+
+                setInterval(loadQueue, 5000);
+
+            } catch (error) {
+
+                showMessage(error.message, true);
+            }
+        }
+
+        init();
+
+    </script>
+
+</body>
+</html>

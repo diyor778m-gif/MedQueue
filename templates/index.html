@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedQueue — Электрондық кезек</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container navbar">
+            <a href="/" class="logo">
+                <span class="logo-icon">+</span>
+                Med<span>Queue</span>
+            </a>
+
+            <nav>
+                <a href="/">Басты бет</a>
+                <a href="#specialties">Мамандар</a>
+                <a href="#about">Жүйе туралы</a>
+                <a href="/display">Электрондық табло</a>
+            </nav>
+
+            <div class="nav-buttons">
+                <a href="/login" class="btn btn-outline">Кіру</a>
+                <a href="/register" class="btn btn-primary">Тіркелу</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-label">ЦИФРЛЫҚ ЕМХАНА</span>
+
+                <h1>Денсаулығыңызға<br>
+                    <span>уақыт бөліңіз</span>
+                </h1>
+
+                <p>
+                    Дәрігерге онлайн кезек алыңыз.
+                    Уақытыңызды үнемдеңіз және медициналық
+                    қызметтерді ыңғайлы пайдаланыңыз.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="/login" class="btn btn-primary">
+                        Кезекке жазылу →
+                    </a>
+                    <a href="#about" class="btn btn-outline">
+                        Толығырақ
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="ticket">
+                    <span class="ticket-label">Электрондық талон үлгісі</span>
+                    <h2>A-015</h2>
+                    <div class="ticket-status">● Күту режимінде</div>
+                    <hr>
+                    <p>Маман: Терапевт</p>
+                    <p>Кабинет: 205</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat">
+                <h2>24/7</h2>
+                <p>Онлайн қолжетімділік</p>
+            </div>
+            <div class="stat">
+                <h2>100%</h2>
+                <p>Электрондық тіркелу</p>
+            </div>
+            <div class="stat">
+                <h2>3 қадам</h2>
+                <p>Кезекке жазылу</p>
+            </div>
+        </section>
+
+        <section id="specialties" class="section">
+            <div class="section-heading">
+                <span>МЕДИЦИНАЛЫҚ ҚЫЗМЕТТЕР</span>
+                <h2>Мамандықты таңдаңыз</h2>
+                <p>Өзіңізге қажетті дәрігерге кезек алыңыз</p>
+            </div>
+
+            <div class="specialty-grid">
+
+                <a href="/login" class="specialty-card">
+                    <div class="specialty-icon">🩺</div>
+                    <h3>Терапевт</h3>
+                    <p>Жалпы медициналық тексеру</p>
+                    <span>Дәрігерді таңдау →</span>
+                </a>
+
+                <a href="/login" class="specialty-card">
+                    <div class="specialty-icon">❤️</div>
+                    <h3>Кардиолог</h3>
+                    <p>Жүрек және қан тамырлары</p>
+                    <span>Дәрігерді таңдау →</span>
+                </a>
+
+                <a href="/login" class="specialty-card">
+                    <div class="specialty-icon">🧠</div>
+                    <h3>Невролог</h3>
+                    <p>Жүйке жүйесінің денсаулығы</p>
+                    <span>Дәрігерді таңдау →</span>
+                </a>
+
+                <a href="/login" class="specialty-card">
+                    <div class="specialty-icon">🦷</div>
+                    <h3>Стоматолог</h3>
+                    <p>Тіс және ауыз қуысы</p>
+                    <span>Дәрігерді таңдау →</span>
+                </a>
+
+                <a href="/login" class="specialty-card">
+                    <div class="specialty-icon">👁️</div>
+                    <h3>Офтальмолог</h3>
+                    <p>Көз және көру қабілеті</p>
+                    <span>Дәрігерді таңдау →</span>
+                </a>
+
+                <a href="/login" class="specialty-card">
+                    <div class="specialty-icon">👶</div>
+                    <h3>Педиатр</h3>
+                    <p>Балалар денсаулығы</p>
+                    <span>Дәрігерді таңдау →</span>
+                </a>
+
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="section-heading">
+                <span>ҚАРАПАЙЫМ ЖӘНЕ ЫҢҒАЙЛЫ</span>
+                <h2>Жүйе қалай жұмыс істейді?</h2>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <h3>Тіркеліңіз</h3>
+                    <p>Жеке кабинетіңізді ашыңыз.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <h3>Дәрігерді таңдаңыз</h3>
+                    <p>Қажетті маманға кезек алыңыз.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <h3>Қабылдауға келіңіз</h3>
+                    <p>Кезек күйін онлайн бақылаңыз.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <h2>Денсаулық — басты құндылық</h2>
+            <p>Электрондық кезек жүйесін пайдаланыңыз.</p>
+            <a href="/register" class="btn btn-white">
+                Тіркелу →
+            </a>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <h2>MedQueue</h2>
+            <p>Емхананың электрондық кезек жүйесі</p>
+            <p>© 2026 MedQueue. Барлық құқықтар қорғалған.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

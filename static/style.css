@@ -1,0 +1,571 @@
+
+:root {
+    --primary: #0891b2;
+    --primary-dark: #0e7490;
+    --secondary: #14b8a6;
+    --background: #f5f9fc;
+    --white: #ffffff;
+    --text: #163247;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 10px 35px rgba(15, 65, 90, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+.container {
+    width: 92%;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+/* Навигационное меню */
+
+.header {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(15px);
+}
+
+.navbar {
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.logo .logo-icon {
+    width: 43px;
+    height: 43px;
+    background: linear-gradient(135deg, #0891b2, #14b8a6);
+    color: white;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    margin-right: 10px;
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+}
+
+nav a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+.nav-buttons, .hero-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Кнопки */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0891b2, #0d9488);
+    color: white;
+    box-shadow: 0 6px 18px rgba(8, 145, 178, 0.2);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 10px 25px rgba(8, 145, 178, 0.3);
+}
+
+.btn-outline {
+    color: var(--primary-dark);
+    border-color: #b8dce5;
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background: #e8f7fa;
+}
+
+.btn-white {
+    background: white;
+    color: var(--primary-dark);
+}
+
+a:focus-visible, button:focus-visible {
+    outline: 3px solid #0891b2;
+    outline-offset: 4px;
+}
+
+/* Главный экран */
+
+.hero {
+    margin-top: 32px;
+    min-height: 480px;
+    padding: 65px;
+    border-radius: 30px;
+    background: linear-gradient(120deg, #e1f5fa, #e0f5ef);
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 35px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    border: 65px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    right: -160px;
+    top: -190px;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.7s ease;
+}
+
+.hero-label {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--primary-dark);
+    padding: 8px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 4vw, 54px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: #527080;
+    max-width: 520px;
+    margin-bottom: 30px;
+}
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Электронный талон */
+
+.ticket {
+    width: 100%;
+    max-width: 320px;
+    background: white;
+    padding: 35px 25px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 25px 65px rgba(8, 100, 120, 0.15);
+    animation: fadeUp 0.9s ease;
+    border: 1px solid white;
+}
+
+.ticket-label {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.ticket h2 {
+    font-size: 65px;
+    color: var(--primary);
+    letter-spacing: 3px;
+    margin: 10px 0;
+}
+
+.ticket-status {
+    display: inline-block;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 14px;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+.ticket hr {
+    border: none;
+    border-top: 2px dashed var(--border);
+    margin: 25px 0;
+}
+
+.ticket p {
+    color: var(--muted);
+    margin: 8px 0;
+}
+
+/* Информационные карточки */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: white;
+    border-radius: 20px;
+    margin-top: 25px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+}
+
+.stat {
+    text-align: center;
+    padding: 10px;
+    border-right: 1px solid var(--border);
+}
+
+.stat:last-child {
+    border: none;
+}
+
+.stat h2 {
+    font-size: 32px;
+    color: var(--primary);
+}
+
+.stat p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Заголовки разделов */
+
+.section {
+    padding: 75px 0 15px;
+    scroll-margin-top: 90px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading span {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: clamp(26px, 3vw, 36px);
+    margin: 10px 0;
+    letter-spacing: -1px;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+/* Медицинские специальности */
+
+.specialty-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.specialty-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+}
+
+.specialty-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--primary);
+    box-shadow: 0 18px 35px rgba(8, 145, 178, 0.13);
+}
+
+.specialty-icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    background: #e8f7fa;
+    border-radius: 18px;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.specialty-card h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.specialty-card p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+.specialty-card span {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* Как работает система */
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.step-card {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid var(--border);
+}
+
+.step-number {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #0891b2, #14b8a6);
+    color: white;
+    font-size: 25px;
+    font-weight: 700;
+    border-radius: 20px;
+    margin: 0 auto 20px;
+}
+
+.step-card h3 {
+    margin-bottom: 10px;
+}
+
+.step-card p {
+    color: var(--muted);
+}
+
+/* Нижний баннер */
+
+.cta {
+    margin: 65px 0;
+    padding: 55px 25px;
+    text-align: center;
+    border-radius: 25px;
+    background: linear-gradient(120deg, #0e7490, #0d9488);
+    color: white;
+}
+
+.cta h2 {
+    font-size: clamp(26px, 3vw, 36px);
+    margin-bottom: 12px;
+}
+
+.cta p {
+    margin-bottom: 25px;
+    color: #e0f7fa;
+}
+
+/* Подвал сайта */
+
+footer {
+    background: #123247;
+    color: white;
+    padding: 45px 0;
+}
+
+.footer-content {
+    text-align: center;
+}
+
+.footer-content h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.footer-content p {
+    color: #b9cedb;
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* Анимация */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Адаптация под планшеты */
+
+@media (max-width: 1050px) {
+    .navbar {
+        flex-wrap: wrap;
+        padding: 18px 0;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        padding: 40px;
+    }
+
+    .specialty-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Адаптация под телефоны */
+
+@media (max-width: 700px) {
+    .header {
+        position: relative;
+    }
+
+    .navbar {
+        justify-content: center;
+    }
+
+    nav {
+        gap: 14px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 30px 22px;
+        text-align: center;
+        border-radius: 22px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .stats {
+        padding: 15px 5px;
+    }
+
+    .stat h2 {
+        font-size: 22px;
+    }
+
+    .stat p {
+        font-size: 11px;
+    }
+
+    .specialty-grid,
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding-top: 45px;
+    }
+
+    .ticket h2 {
+        font-size: 55px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тіркелу | MedQueue</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e0f7fa, #f0fdfa);
+        }
+
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            box-sizing: border-box;
+        }
+
+        .auth-card {
+            background: white;
+            width: 100%;
+            max-width: 440px;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px #164e6320;
+            box-sizing: border-box;
+        }
+
+        .auth-logo {
+            text-align: center;
+            font-size: 30px;
+            font-weight: 800;
+            color: #0891b2;
+            margin-bottom: 25px;
+        }
+
+        .auth-card h1 {
+            text-align: center;
+            color: #16354a;
+            font-size: 28px;
+        }
+
+        .auth-description {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 15px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #0891b2;
+            box-shadow: 0 0 0 3px #0891b215;
+        }
+
+        .auth-button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #0891b2, #0d9488);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .auth-button:hover {
+            opacity: 0.9;
+        }
+
+        .auth-button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #64748b;
+        }
+
+        .auth-footer a, .back-link {
+            color: #0891b2;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="auth-page">
+    <div class="auth-card">
+
+        <div class="auth-logo">✚ MedQueue</div>
+
+        <h1>Тіркелу</h1>
+
+        <p class="auth-description">
+            Жеке кабинетіңізді ашыңыз
+        </p>
+
+        <form id="registerForm">
+
+            <div class="form-group">
+                <label for="full_name">Аты-жөніңіз</label>
+                <input type="text" id="full_name"
+                       placeholder="Толық аты-жөніңіз"
+                       autocomplete="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Электрондық пошта</label>
+                <input type="email" id="email"
+                       placeholder="example@mail.kz"
+                       autocomplete="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Құпиясөз</label>
+                <input type="password" id="password"
+                       placeholder="Кемінде 8 таңба"
+                       autocomplete="new-password"
+                       minlength="8" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Құпиясөзді қайталаңыз</label>
+                <input type="password" id="confirmPassword"
+                       placeholder="Құпиясөзді қайталаңыз"
+                       autocomplete="new-password" required>
+            </div>
+
+            <button type="submit" class="auth-button">
+                Тіркелу
+            </button>
+
+            <div id="message" role="status"></div>
+
+        </form>
+
+        <div class="auth-footer">
+            Аккаунтыңыз бар ма?
+            <a href="/login">Кіру</a>
+        </div>
+
+        <a href="/" class="back-link">
+            ← Басты бетке оралу
+        </a>
+
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById("registerForm");
+    const message = document.getElementById("message");
+    const button = form.querySelector("button");
+
+    form.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const full_name = document.getElementById("full_name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+
+        if (password !== confirmPassword) {
+            message.style.color = "red";
+            message.textContent = "Құпиясөздер сәйкес келмейді!";
+            return;
+        }
+
+        button.disabled = true;
+        message.textContent = "";
+
+        try {
+            const response = await fetch("/api/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    full_name: full_name,
+                    email: email,
+                    password: password
+                })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                message.style.color = "green";
+                message.textContent = "Тіркелу сәтті аяқталды!";
+
+                setTimeout(function() {
+                    window.location.href = "/login";
+                }, 1500);
+            } else {
+                message.style.color = "red";
+                message.textContent =
+                    typeof data.detail === "string"
+                    ? data.detail
+                    : "Тіркелу кезінде қате пайда болды";
+
+                button.disabled = false;
+            }
+
+        } catch (error) {
+            message.style.color = "red";
+            message.textContent = "Сервермен байланыс қатесі!";
+            button.disabled = false;
+        }
+
+    });
+</script>
+
+</body>
+</html>
