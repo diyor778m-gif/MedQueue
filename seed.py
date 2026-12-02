@@ -72,6 +72,27 @@ for number, (specialty_name, full_name, room) in enumerate(doctors, 1):
 
     print(f"OK: {full_name} - {email}")
 
+admin = db.query(models.User).filter_by(
+    email="admin@medqueue.kz"
+).first()
+
+if not admin:
+    admin_password = getpass("Admin password: ")
+
+    if len(admin_password) < 8:
+        db.close()
+        raise SystemExit("Minimum 8 characters")
+
+    admin = models.User(
+        full_name="Administrator",
+        email="admin@medqueue.kz",
+        password_hash=auth.hash_password(admin_password),
+        role="admin"
+    )
+
+    db.add(admin)
+    print("OK: Administrator - admin@medqueue.kz")
+
 db.commit()
 db.close()
 
