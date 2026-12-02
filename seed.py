@@ -1,3 +1,4 @@
+import os
 from database import engine, Base
 from sqlalchemy.orm import Session
 import models
@@ -17,11 +18,26 @@ doctors = [
     ("Стоматолог", "Әлия Жұмабаева", "106")
 ]
 
-password = getpass("Demo doctor password: ")
 
-if len(password) < 8:
-    db.close()
-    raise SystemExit("Minimum 8 characters")
+def get_password(variable, prompt):
+    password = os.getenv(variable)
+
+    if not password:
+        if os.getenv("RENDER"):
+            raise SystemExit(f"Missing variable: {variable}")
+
+        password = getpass(prompt)
+
+    if len(password) < 8:
+        raise SystemExit("Minimum 8 characters")
+
+    return password
+
+
+password = get_password(
+    "DOCTOR_PASSWORD",
+    "Demo doctor password: "
+)
 
 for number, (specialty_name, full_name, room) in enumerate(doctors, 1):
 
@@ -77,11 +93,10 @@ admin = db.query(models.User).filter_by(
 ).first()
 
 if not admin:
-    admin_password = getpass("Admin password: ")
-
-    if len(admin_password) < 8:
-        db.close()
-        raise SystemExit("Minimum 8 characters")
+    admin_password = get_password(
+        "ADMIN_PASSWORD",
+        "Admin password: "
+    )
 
     admin = models.User(
         full_name="Administrator",
@@ -91,6 +106,7 @@ if not admin:
     )
 
     db.add(admin)
+
     print("OK: Administrator - admin@medqueue.kz")
 
 db.commit()
